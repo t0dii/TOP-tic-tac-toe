@@ -1,5 +1,10 @@
-const players = { 
-  
+const players = {
+  playerOne: {
+    marker: 'X'
+  },
+  playerTwo: {
+    marker: 'O'
+  }
 }
 
 function gameBoard() {
@@ -8,21 +13,34 @@ function gameBoard() {
     return Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => ""));
   }
   //Store the board
-  let board = createBoard(); 
+  let board = createBoard();
 
   //Markers for the board
-  function marker() { 
-    //methods for interacting with the board
-    
+  function placeMarker(row, col, marker) {
+    //Grab the board's position
+    let boardPos = board[row][col];
+    //Check if its empty
+    if (boardPos === "") {
+      //assign marker into that position
+      board[row][col] = marker;
+      return true;
+    } else {
+      return false;
+    }
   }
+  //remove later
+  console.log(placeMarker(1, 2, "X")); //true
+  console.log(placeMarker(1, 2, "X")); //false
+  console.log(placeMarker(2, 2, "O")); //true
 
   //Return the board
   return {
-    board
+    board,
+    placeMarker
   }
 }
 console.log(gameBoard());
 
-function gameFlow() { 
-  
+function gameFlow() {
+
 }
